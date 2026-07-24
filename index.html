@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO 基础 TDK (Title, Description, Keywords) -->
+  <title>资金费率年化计算器 | 永续合约 APR/APY 套利收益计算 | Crypto Funding Rate Calculator</title>
+  <meta name="description" content="在线永续合约资金费率年化计算器，支持币安(Binance)、OKX、Bybit等交易所。可实时计算 1小时、2小时、4小时、8小时资金费率的单利年化(APR)与复利年化(APY)，帮助加密货币交易者快速评估套利与持仓成本。">
+  <meta name="keywords" content="资金费率年化, 资金费率计算器, 永续合约资金费率, 资金费率套利, 单利年化, 复利年化, APR计算器, APY计算器, 币安资金费率, OKX资金费率, Bybit资金费率, 加密货币套利, Funding Rate Calculator">
+  <meta name="author" content="Funding Rate Tools">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / 社交媒体分享 (Telegram, Discord, Twitter, 微信等) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="资金费率年化计算器 | 永续合约 APR & APY 实时计算">
+  <meta property="og:description" content="输入单次资金费率与结算间隔（1h/4h/8h），瞬间算出单利与复利年化收益率。自带持仓收益测算与预设快捷键。">
+  <meta property="og:site_name" content="资金费率年化计算器">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="资金费率年化计算器 - 加密货币套利必备工具">
+  <meta name="twitter:description" content="实时计算永续合约资金费率单利(APR)与复利(APY)年化收益。支持多交易所周期设置。">
+
+  <!-- Schema.org 结构化数据 (帮助 Google 识别为在线工具应用) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "资金费率年化计算器",
+    "alternateName": "Crypto Funding Rate Calculator",
+    "operatingSystem": "All",
+    "applicationCategory": "FinanceApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "实时计算加密货币永续合约资金费率的单利年化(APR)与复利年化(APY)收益率。"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #1e1e2e 0%, #0d0e15 100%);
+      --card-bg: rgba(26, 27, 38, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-blur: blur(20px);
+      
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+
+      --accent-positive: #10b981;
+      --accent-positive-glow: rgba(16, 185, 129, 0.25);
+      --accent-negative: #f43f5e;
+      --accent-negative-glow: rgba(244, 63, 94, 0.25);
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      
+      --input-bg: rgba(15, 16, 23, 0.6);
+      --input-border: rgba(255, 255, 255, 0.12);
+      --input-focus: #6366f1;
+
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, Monaco, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #090a0f;
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* 背景虚化氛围光 */
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      background: rgba(99, 102, 241, 0.12);
+      top: 5%;
+      left: 15%;
+    }
+    body::after {
+      background: rgba(16, 185, 129, 0.10);
+      bottom: 10%;
+      right: 15%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-primary);
+    }
+
+    /* 表单控件样式 */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      padding-right: 3rem;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 1rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    /* 快捷预设按钮 */
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .btn-preset {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-preset:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+    }
+
+    .btn-preset.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent-primary);
+      color: #a5b4fc;
+    }
+
+    /* 输出卡片样式 */
+    .result-primary {
+      background: rgba(15, 16, 23, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .result-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--accent-primary);
+      transition: background 0.3s ease;
+    }
+
+    .result-primary.is-positive::before {
+      background: var(--accent-positive);
+    }
+
+    .result-primary.is-negative::before {
+      background: var(--accent-negative);
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .result-label span.tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .result-value.positive {
+      color: var(--accent-positive);
+      text-shadow: 0 0 20px var(--accent-positive-glow);
+    }
+
+    .result-value.negative {
+      color: var(--accent-negative);
+      text-shadow: 0 0 20px var(--accent-negative-glow);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .metric-card {
+      background: rgba(15, 16, 23, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .metric-title {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .info-box {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      font-size: 0.8rem;
+      color: #a5b4fc;
+      line-height: 1.5;
+    }
+
+    /* SEO 知识与 FAQ 区域（利于谷歌蜘蛛抓取长尾关键词） */
+    .seo-content {
+      margin-top: 2.5rem;
+      background: var(--card-bg);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .seo-content h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.75rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faq-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      margin-bottom: 0.4rem;
+    }
+
+    .faq-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 头部标题区 -->
+    <header class="header">
+      <h1>资金费率年化计算器</h1>
+      <p>永续合约资金费率单利 (APR) 与复利 (APY) 实时年化收益测算工具</p>
+    </header>
+
+    <!-- 计算器主交互区 -->
+    <div class="grid">
+      <!-- 输入卡片 -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          参数设置
+        </h2>
+
+        <!-- 单次资金费率 -->
+        <div class="form-group">
+          <label for="rateInput">单次资金费率 (%)</label>
+          <div class="input-wrapper">
+            <input type="number" id="rateInput" step="0.0001" value="0.0100" placeholder="例如: 0.01">
+            <span class="input-suffix">%</span>
+          </div>
+          <div class="preset-group">
+            <button type="button" class="btn-preset" onclick="setRate(-0.05)">-0.05%</button>
+            <button type="button" class="btn-preset" onclick="setRate(-0.01)">-0.01%</button>
+            <button type="button" class="btn-preset active" onclick="setRate(0.01)">+0.01%</button>
+            <button type="button" class="btn-preset" onclick="setRate(0.05)">+0.05%</button>
+            <button type="button" class="btn-preset" onclick="setRate(0.10)">+0.10%</button>
+          </div>
+        </div>
+
+        <!-- 结算间隔时间 -->
+        <div class="form-group">
+          <label for="intervalInput">结算周期（每隔多少小时收付一次）</label>
+          <div class="input-wrapper">
+            <input type="number" id="intervalInput" min="0.1" step="0.5" value="4" placeholder="默认 4">
+            <span class="input-suffix">小时</span>
+          </div>
+          <div class="preset-group">
+            <button type="button" class="btn-preset" onclick="setIntervalVal(1)">1小时</button>
+            <button type="button" class="btn-preset" onclick="setIntervalVal(2)">2小时</button>
+            <button type="button" class="btn-preset active" id="btn-interval-4" onclick="setIntervalVal(4)">4小时 (默认)</button>
+            <button type="button" class="btn-preset" onclick="setIntervalVal(8)">8小时 (主流)</button>
+          </div>
+        </div>
+
+        <!-- 可选本金金额 -->
+        <div class="form-group">
+          <label for="principalInput">持仓 / 本金金额（USDT，可选）</label>
+          <div class="input-wrapper">
+            <input type="number" id="principalInput" min="0" step="100" value="10000" placeholder="例如: 10000">
+            <span class="input-suffix">USDT</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结果展示卡片 -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          年化计算结果
+        </h2>
+
+        <!-- 单利年化 -->
+        <div class="result-primary" id="aprCard">
+          <div class="result-label">
+            <span>单利年化 (APR)</span>
+            <span class="tag">未考虑利息复投</span>
+          </div>
+          <div class="result-value" id="aprValue">+21.90%</div>
+        </div>
+
+        <!-- 复利年化 -->
+        <div class="result-primary" id="apyCard">
+          <div class="result-label">
+            <span>复利年化 (APY)</span>
+            <span class="tag">按每期复投计算</span>
+          </div>
+          <div class="result-value" id="apyValue">+24.47%</div>
+        </div>
+
+        <!-- 详细数据明细 -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-title">每日结算频次</div>
+            <div class="metric-val" id="timesPerDayVal">6 次/天</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">日综合费率 (Daily Rate)</div>
+            <div class="metric-val" id="dailyRateVal">0.0600%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">预估每日收付金额</div>
+            <div class="metric-val" id="dailyEarningsVal">+6.00 USDT</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">预估每年收益 (单利)</div>
+            <div class="metric-val" id="yearlyEarningsVal">+2,190.00 USDT</div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          💡 <strong>说明：</strong> 正费率表示多头付给空头（空头获利）；负费率表示空头付给多头（多头获利）。
+        </div>
+      </section>
+    </div>
+
+    <!-- SEO 文章与常见问题说明区 (Rich snippets for Google SEO) -->
+    <article class="seo-content">
+      <h2>常见问题与计算公式 (FAQ)</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>什么是永续合约资金费率？</h3>
+          <p>资金费率（Funding Rate）是加密货币交易所（如币安 Binance、OKX、Bybit）为了锚定永续合约价格与现货价格而设立的机制。多空双方根据费率定期相互支付费用。</p>
+        </div>
+        <div class="faq-item">
+          <h3>资金费率单利年化 (APR) 怎么算？</h3>
+          <p><strong>计算公式：</strong> <code>APR = 单次资金费率 × (24 ÷ 结算间隔小时) × 365</code><br>例如 4 小时结算一次 0.01% 费率：0.01% × 6 × 365 = 21.90% 年化。</p>
+        </div>
+        <div class="faq-item">
+          <h3>资金费率复利年化 (APY) 怎么算？</h3>
+          <p><strong>计算公式：</strong> <code>APY = (1 + 单次费率)^(365 × 24 ÷ 结算间隔小时) - 1</code><br>若每期收到的资金费重新计入本金复投，年化收益会显著高于单利。</p>
+        </div>
+        <div class="faq-item">
+          <h3>主流交易所的资金费率结算周期是多少？</h3>
+          <p>币安 (Binance)、OKX、Bybit 的标准结算周期通常为 <strong>8小时</strong>（每天3次）。在市场极端波动或特定币种上，结算周期可能调整为 <strong>4小时</strong> 或 <strong>1小时</strong>。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="footer">
+      <p>资金费率年化计算器 &copy; 2026 - 适用于现货期权/永续合约期现套利分析</p>
+    </footer>
+  </main>
+
+  <script>
+    const rateInput = document.getElementById('rateInput');
+    const intervalInput = document.getElementById('intervalInput');
+    const principalInput = document.getElementById('principalInput');
+
+    const aprValue = document.getElementById('aprValue');
+    const apyValue = document.getElementById('apyValue');
+    const aprCard = document.getElementById('aprCard');
+    const apyCard = document.getElementById('apyCard');
+
+    const timesPerDayVal = document.getElementById('timesPerDayVal');
+    const dailyRateVal = document.getElementById('dailyRateVal');
+    const dailyEarningsVal = document.getElementById('dailyEarningsVal');
+    const yearlyEarningsVal = document.getElementById('yearlyEarningsVal');
+
+    function setRate(val) {
+      rateInput.value = val;
+      updatePresets();
+      calculate();
+    }
+
+    function setIntervalVal(val) {
+      intervalInput.value = val;
+      updatePresets();
+      calculate();
+    }
+
+    function updatePresets() {
+      const currentRate = parseFloat(rateInput.value);
+      const currentInterval = parseFloat(intervalInput.value);
+
+      document.querySelectorAll('.form-group').forEach((group, idx) => {
+        if (idx === 0) {
+          group.querySelectorAll('.btn-preset').forEach(btn => {
+            const btnVal = parseFloat(btn.textContent.replace('%', '').replace('+', ''));
+            btn.classList.toggle('active', Math.abs(btnVal - currentRate) < 0.0001);
+          });
+        } else if (idx === 1) {
+          group.querySelectorAll('.btn-preset').forEach(btn => {
+            const btnVal = parseFloat(btn.textContent);
+            btn.classList.toggle('active', Math.abs(btnVal - currentInterval) < 0.01);
+          });
+        }
+      });
+    }
+
+    function formatNumber(num, decimals = 2) {
+      return num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function calculate() {
+      const ratePercent = parseFloat(rateInput.value) || 0;
+      const intervalHours = parseFloat(intervalInput.value) || 4;
+      const principal = parseFloat(principalInput.value) || 0;
+
+      const rateDecimal = ratePercent / 100;
+      
+      const timesPerDay = 24 / intervalHours;
+      const timesPerYear = 365 * timesPerDay;
+
+      const dailyRateDecimal = rateDecimal * timesPerDay;
+      const dailyRatePercent = dailyRateDecimal * 100;
+
+      const aprDecimal = dailyRateDecimal * 365;
+      const aprPercent = aprDecimal * 100;
+
+      let apyDecimal = Math.pow(1 + rateDecimal, timesPerYear) - 1;
+      let apyPercent = apyDecimal * 100;
+
+      const sign = aprPercent >= 0 ? '+' : '';
+
+      aprValue.textContent = `${sign}${formatNumber(aprPercent, 2)}%`;
+      apyValue.textContent = `${sign}${formatNumber(apyPercent, 2)}%`;
+
+      if (aprPercent >= 0) {
+        aprValue.className = 'result-value positive';
+        apyValue.className = 'result-value positive';
+        aprCard.className = 'result-primary is-positive';
+        apyCard.className = 'result-primary is-positive';
+      } else {
+        aprValue.className = 'result-value negative';
+        apyValue.className = 'result-value negative';
+        aprCard.className = 'result-primary is-negative';
+        apyCard.className = 'result-primary is-negative';
+      }
+
+      timesPerDayVal.textContent = `${formatNumber(timesPerDay, 1)} 次/天`;
+      dailyRateVal.textContent = `${sign}${formatNumber(dailyRatePercent, 4)}%`;
+
+      if (principal > 0) {
+        const dailyAmt = principal * dailyRateDecimal;
+        const yearlyAmt = principal * aprDecimal;
+        const amtSign = dailyAmt >= 0 ? '+' : '';
+
+        dailyEarningsVal.textContent = `${amtSign}${formatNumber(dailyAmt, 2)} USDT`;
+        yearlyEarningsVal.textContent = `${amtSign}${formatNumber(yearlyAmt, 2)} USDT`;
+      } else {
+        dailyEarningsVal.textContent = '-';
+        yearlyEarningsVal.textContent = '-';
+      }
+    }
+
+    rateInput.addEventListener('input', () => { updatePresets(); calculate(); });
+    intervalInput.addEventListener('input', () => { updatePresets(); calculate(); });
+    principalInput.addEventListener('input', calculate);
+
+    calculate();
+  </script>
+</body>
+</html>
