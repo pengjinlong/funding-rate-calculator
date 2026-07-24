@@ -5,24 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO 基础 TDK (Title, Description, Keywords) -->
-  <title>资金费率年化计算器 | 永续合约 APR/APY 套利收益计算 | Crypto Funding Rate Calculator</title>
-  <meta name="description" content="在线永续合约资金费率年化计算器，支持币安(Binance)、OKX、Bybit等交易所。可实时计算 1小时、2小时、4小时、8小时资金费率的单利年化(APR)与复利年化(APY)，帮助加密货币交易者快速评估套利与持仓成本。">
+  <title id="docTitle">资金费率年化计算器 | 永续合约 APR/APY 套利收益计算 | Crypto Funding Rate Calculator</title>
+  <meta name="description" id="docDesc" content="在线永续合约资金费率年化计算器，支持币安(Binance)、OKX、Bybit等交易所。可实时计算 1小时、2小时、4小时、8小时资金费率的单利年化(APR)与复利年化(APY)，帮助加密货币交易者快速评估套利与持仓成本。">
   <meta name="keywords" content="资金费率年化, 资金费率计算器, 永续合约资金费率, 资金费率套利, 单利年化, 复利年化, APR计算器, APY计算器, 币安资金费率, OKX资金费率, Bybit资金费率, 加密货币套利, Funding Rate Calculator">
   <meta name="author" content="Funding Rate Tools">
   <meta name="robots" content="index, follow">
 
-  <!-- Open Graph / 社交媒体分享 (Telegram, Discord, Twitter, 微信等) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="资金费率年化计算器 | 永续合约 APR & APY 实时计算">
   <meta property="og:description" content="输入单次资金费率与结算间隔（1h/4h/8h），瞬间算出单利与复利年化收益率。自带持仓收益测算与预设快捷键。">
-  <meta property="og:site_name" content="资金费率年化计算器">
   
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="资金费率年化计算器 - 加密货币套利必备工具">
-  <meta name="twitter:description" content="实时计算永续合约资金费率单利(APR)与复利(APY)年化收益。支持多交易所周期设置。">
-
-  <!-- Schema.org 结构化数据 (帮助 Google 识别为在线工具应用) -->
+  <!-- Schema.org 结构化数据 -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -91,7 +85,6 @@
       line-height: 1.6;
     }
 
-    /* 背景虚化氛围光 */
     body::before, body::after {
       content: '';
       position: absolute;
@@ -120,6 +113,45 @@
       max-width: 880px;
     }
 
+    /* 顶部工具条（包含语言切换） */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: rgba(15, 16, 23, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+    }
+
     .header {
       text-align: center;
       margin-bottom: 2.5rem;
@@ -141,7 +173,6 @@
       font-weight: 400;
     }
 
-    /* 使用 minmax(0, 1fr) 严密锁定左右两栏等宽，杜绝内容变动导致列宽缩放塌陷 */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -165,7 +196,7 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
       transition: border-color 0.3s ease;
       width: 100%;
-      min-width: 0; /* 防止 Grid 子项宽度被内部挤压变形 */
+      min-width: 0;
     }
 
     .card:hover {
@@ -188,7 +219,7 @@
       stroke: var(--accent-primary);
     }
 
-    /* 表单控件样式 */
+    /* 表单控件 */
     .form-group {
       margin-bottom: 1.5rem;
       width: 100%;
@@ -216,7 +247,7 @@
     .input-wrapper input {
       width: 100%;
       padding: 0.85rem 1rem;
-      padding-right: 3rem;
+      padding-right: 3.5rem;
       background: var(--input-bg);
       border: 1px solid var(--input-border);
       border-radius: var(--radius-md);
@@ -242,7 +273,7 @@
       pointer-events: none;
     }
 
-    /* 快捷预设按钮 - 使用弹性自适应布局确保排版恒定 */
+    /* 快捷预设按钮 */
     .preset-group {
       display: flex;
       flex-wrap: wrap;
@@ -278,7 +309,7 @@
       color: #a5b4fc;
     }
 
-    /* 输出卡片样式 */
+    /* 输出卡片 */
     .result-primary {
       background: rgba(15, 16, 23, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -385,7 +416,7 @@
       line-height: 1.5;
     }
 
-    /* SEO 知识与 FAQ 区域 */
+    /* SEO FAQ 文章区 */
     .seo-content {
       margin-top: 2.5rem;
       background: var(--card-bg);
@@ -443,10 +474,18 @@
 <body>
 
   <main class="container">
+    <!-- 顶部语言切换栏 -->
+    <div class="top-bar">
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="btn-zh" onclick="setLanguage('zh')">中文</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+      </div>
+    </div>
+
     <!-- 头部标题区 -->
     <header class="header">
-      <h1>资金费率年化计算器</h1>
-      <p>永续合约资金费率单利 (APR) 与复利 (APY) 实时年化收益测算工具</p>
+      <h1 data-i18n="mainTitle">资金费率年化计算器</h1>
+      <p data-i18n="mainSubtitle">永续合约资金费率单利 (APR) 与复利 (APY) 实时年化收益测算工具</p>
     </header>
 
     <!-- 计算器主交互区 -->
@@ -457,14 +496,14 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
           </svg>
-          参数设置
+          <span data-i18n="inputTitle">参数设置</span>
         </h2>
 
         <!-- 单次资金费率 -->
         <div class="form-group">
-          <label for="rateInput">单次资金费率 (%)</label>
+          <label for="rateInput" data-i18n="rateLabel">单次资金费率 (%)</label>
           <div class="input-wrapper">
-            <input type="number" id="rateInput" step="0.0001" value="0.0100" placeholder="例如: 0.01">
+            <input type="number" id="rateInput" step="0.0001" value="0.01" placeholder="0.01">
             <span class="input-suffix">%</span>
           </div>
           <div class="preset-group">
@@ -478,24 +517,24 @@
 
         <!-- 结算间隔时间 -->
         <div class="form-group">
-          <label for="intervalInput">结算周期（每隔多少小时收付一次）</label>
+          <label for="intervalInput" data-i18n="intervalLabel">结算周期（每隔多少小时收付一次）</label>
           <div class="input-wrapper">
-            <input type="number" id="intervalInput" min="0.1" step="0.5" value="4" placeholder="默认 4">
-            <span class="input-suffix">小时</span>
+            <input type="number" id="intervalInput" min="0.1" step="0.5" value="4" placeholder="4">
+            <span class="input-suffix" data-i18n="hoursUnit">小时</span>
           </div>
-          <div class="preset-group">
-            <button type="button" class="btn-preset" onclick="setIntervalVal(1)">1小时</button>
-            <button type="button" class="btn-preset" onclick="setIntervalVal(2)">2小时</button>
-            <button type="button" class="btn-preset active" id="btn-interval-4" onclick="setIntervalVal(4)">4小时 (默认)</button>
-            <button type="button" class="btn-preset" onclick="setIntervalVal(8)">8小时 (主流)</button>
+          <div class="preset-group" id="intervalPresets">
+            <button type="button" class="btn-preset" onclick="setIntervalVal(1)" data-i18n="preset1h">1小时</button>
+            <button type="button" class="btn-preset" onclick="setIntervalVal(2)" data-i18n="preset2h">2小时</button>
+            <button type="button" class="btn-preset active" id="btn-interval-4" onclick="setIntervalVal(4)" data-i18n="preset4h">4小时 (默认)</button>
+            <button type="button" class="btn-preset" onclick="setIntervalVal(8)" data-i18n="preset8h">8小时 (主流)</button>
           </div>
         </div>
 
         <!-- 可选本金金额 -->
         <div class="form-group">
-          <label for="principalInput">持仓 / 本金金额（USDT，可选）</label>
+          <label for="principalInput" data-i18n="principalLabel">持仓 / 本金金额（USDT，可选）</label>
           <div class="input-wrapper">
-            <input type="number" id="principalInput" min="0" step="100" value="10000" placeholder="例如: 10000">
+            <input type="number" id="principalInput" min="0" step="100" value="10000" placeholder="10000">
             <span class="input-suffix">USDT</span>
           </div>
         </div>
@@ -507,23 +546,23 @@
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
           </svg>
-          年化计算结果
+          <span data-i18n="resultTitle">年化计算结果</span>
         </h2>
 
         <!-- 单利年化 -->
         <div class="result-primary" id="aprCard">
           <div class="result-label">
-            <span>单利年化 (APR)</span>
-            <span class="tag">未考虑利息复投</span>
+            <span data-i18n="aprLabel">单利年化 (APR)</span>
+            <span class="tag" data-i18n="aprTag">未考虑利息复投</span>
           </div>
-          <div class="result-value" id="aprValue">+21.90%</div>
+          <div class="result-value" id="aprValue">+21.9%</div>
         </div>
 
         <!-- 复利年化 -->
         <div class="result-primary" id="apyCard">
           <div class="result-label">
-            <span>复利年化 (APY)</span>
-            <span class="tag">按每期复投计算</span>
+            <span data-i18n="apyLabel">复利年化 (APY)</span>
+            <span class="tag" data-i18n="apyTag">按每期复投计算</span>
           </div>
           <div class="result-value" id="apyValue">+24.47%</div>
         </div>
@@ -531,24 +570,25 @@
         <!-- 详细数据明细 -->
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-title">每日结算频次</div>
+            <div class="metric-title" data-i18n="timesPerDayLabel">每日结算频次</div>
             <div class="metric-val" id="timesPerDayVal">6 次/天</div>
           </div>
           <div class="metric-card">
-            <div class="metric-title">日综合费率 (Daily Rate)</div>
-            <div class="metric-val" id="dailyRateVal">0.0600%</div>
+            <div class="metric-title" data-i18n="dailyRateLabel">日综合费率 (Daily Rate)</div>
+            <div class="metric-val" id="dailyRateVal">0.06%</div>
           </div>
           <div class="metric-card">
-            <div class="metric-title">预估每日收付金额</div>
-            <div class="metric-val" id="dailyEarningsVal">+6.00 USDT</div>
+            <div class="metric-title" data-i18n="dailyEarningsLabel">预估每日收付金额</div>
+            <div class="metric-val" id="dailyEarningsVal">+6 USDT</div>
           </div>
           <div class="metric-card">
-            <div class="metric-title">预估每年收益 (单利)</div>
-            <div class="metric-val" id="yearlyEarningsVal">+2,190.00 USDT</div>
+            <div class="metric-title" data-i18n="yearlyEarningsLabel">预估每年收益 (单利)</div>
+            <div class="metric-val" id="yearlyEarningsVal">+2,190 USDT</div>
           </div>
         </div>
 
-        <div class="info-box">
+        <!-- 提示说明框绑定 data-i18n="infoBox" -->
+        <div class="info-box" id="infoBox" data-i18n="infoBox">
           💡 <strong>说明：</strong> 正费率表示多头付给空头（空头获利）；负费率表示空头付给多头（多头获利）。
         </div>
       </section>
@@ -556,33 +596,132 @@
 
     <!-- SEO 文章与常见问题说明区 -->
     <article class="seo-content">
-      <h2>常见问题与计算公式 (FAQ)</h2>
+      <h2 data-i18n="faqTitle">常见问题与计算公式 (FAQ)</h2>
       <div class="faq-grid">
         <div class="faq-item">
-          <h3>什么是永续合约资金费率？</h3>
-          <p>资金费率（Funding Rate）是加密货币交易所（如币安 Binance、OKX、Bybit）为了锚定永续合约价格与现货价格而设立的机制。多空双方根据费率定期相互支付费用。</p>
+          <h3 data-i18n="faqQ1">什么是永续合约资金费率？</h3>
+          <p data-i18n="faqA1">资金费率（Funding Rate）是加密货币交易所（如币安 Binance、OKX、Bybit）为了锚定永续合约价格与现货价格而设立的机制。多空双方根据费率定期相互支付费用。</p>
         </div>
         <div class="faq-item">
-          <h3>资金费率单利年化 (APR) 怎么算？</h3>
-          <p><strong>计算公式：</strong> <code>APR = 单次资金费率 × (24 ÷ 结算间隔小时) × 365</code><br>例如 4 小时结算一次 0.01% 费率：0.01% × 6 × 365 = 21.90% 年化。</p>
+          <h3 data-i18n="faqQ2">资金费率单利年化 (APR) 怎么算？</h3>
+          <p data-i18n="faqA2"><strong>计算公式：</strong> <code>APR = 单次资金费率 × (24 ÷ 结算间隔小时) × 365</code><br>例如 4 小时结算一次 0.01% 费率：0.01% × 6 × 365 = 21.9% 年化。</p>
         </div>
         <div class="faq-item">
-          <h3>资金费率复利年化 (APY) 怎么算？</h3>
-          <p><strong>计算公式：</strong> <code>APY = (1 + 单次费率)^(365 × 24 ÷ 结算间隔小时) - 1</code><br>若每期收到的资金费重新计入本金复投，年化收益会显著高于单利。</p>
+          <h3 data-i18n="faqQ3">资金费率复利年化 (APY) 怎么算？</h3>
+          <p data-i18n="faqA3"><strong>计算公式：</strong> <code>APY = (1 + 单次费率)^(365 × 24 ÷ 结算间隔小时) - 1</code><br>若每期收到的资金费重新计入本金复投，年化收益会显著高于单利。</p>
         </div>
         <div class="faq-item">
-          <h3>主流交易所的资金费率结算周期是多少？</h3>
-          <p>币安 (Binance)、OKX、Bybit 的标准结算周期通常为 <strong>8小时</strong>（每天3次）。在市场极端波动或特定币种上，结算周期可能调整为 <strong>4小时</strong> 或 <strong>1小时</strong>。</p>
+          <h3 data-i18n="faqQ4">主流交易所的资金费率结算周期是多少？</h3>
+          <p data-i18n="faqA4">币安 (Binance)、OKX、Bybit 的标准结算周期通常为 <strong>8小时</strong>（每天3次）。在市场极端波动或特定币种上，结算周期可能调整为 <strong>4小时</strong> 或 <strong>1小时</strong>。</p>
         </div>
       </div>
     </article>
 
     <footer class="footer">
-      <p>资金费率年化计算器 &copy; 2026 - 适用于现货期权/永续合约期现套利分析</p>
+      <p data-i18n="footerText">资金费率年化计算器 &copy; 2026 - 适用于现货期权/永续合约期现套利分析</p>
     </footer>
   </main>
 
   <script>
+    // 多语言字典配置
+    const i18nData = {
+      zh: {
+        docTitle: "资金费率年化计算器 | 永续合约 APR/APY 套利收益计算 | Crypto Funding Rate Calculator",
+        mainTitle: "资金费率年化计算器",
+        mainSubtitle: "永续合约资金费率单利 (APR) 与复利 (APY) 实时年化收益测算工具",
+        inputTitle: "参数设置",
+        rateLabel: "单次资金费率 (%)",
+        intervalLabel: "结算周期（每隔多少小时收付一次）",
+        hoursUnit: "小时",
+        preset1h: "1小时",
+        preset2h: "2小时",
+        preset4h: "4小时 (默认)",
+        preset8h: "8小时 (主流)",
+        principalLabel: "持仓 / 本金金额（USDT，可选）",
+        resultTitle: "年化计算结果",
+        aprLabel: "单利年化 (APR)",
+        aprTag: "未考虑利息复投",
+        apyLabel: "复利年化 (APY)",
+        apyTag: "按每期复投计算",
+        timesPerDayLabel: "每日结算频次",
+        timesPerDayUnit: "次/天",
+        dailyRateLabel: "日综合费率 (Daily Rate)",
+        dailyEarningsLabel: "预估每日收付金额",
+        yearlyEarningsLabel: "预估每年收益 (单利)",
+        infoBox: "💡 <strong>说明：</strong> 正费率表示多头付给空头（空头获利）；负费率表示空头付给多头（多头获利）。",
+        faqTitle: "常见问题与计算公式 (FAQ)",
+        faqQ1: "什么是永续合约资金费率？",
+        faqA1: "资金费率（Funding Rate）是加密货币交易所（如币安 Binance、OKX、Bybit）为了锚定永续合约价格与现货价格而设立的机制。多空双方根据费率定期相互支付费用。",
+        faqQ2: "资金费率单利年化 (APR) 怎么算？",
+        faqA2: "<strong>计算公式：</strong> <code>APR = 单次资金费率 × (24 ÷ 结算间隔小时) × 365</code><br>例如 4 小时结算一次 0.01% 费率：0.01% × 6 × 365 = 21.9% 年化。",
+        faqQ3: "资金费率复利年化 (APY) 怎么算？",
+        faqA3: "<strong>计算公式：</strong> <code>APY = (1 + 单次费率)^(365 × 24 ÷ 结算间隔小时) - 1</code><br>若每期收到的资金费重新计入本金复投，年化收益会显著高于单利。",
+        faqQ4: "主流交易所的资金费率结算周期是多少？",
+        faqA4: "币安 (Binance)、OKX、Bybit 的标准结算周期通常为 <strong>8小时</strong>（每天3次）。在市场极端波动或特定币种上，结算周期可能调整为 <strong>4小时</strong> 或 <strong>1小时</strong>。",
+        footerText: "资金费率年化计算器 &copy; 2026 - 适用于现货期权/永续合约期现套利分析"
+      },
+      en: {
+        docTitle: "Funding Rate Calculator | Crypto Perpetual APR & APY Arbitrage Calculator",
+        mainTitle: "Funding Rate Calculator",
+        mainSubtitle: "Real-time APR & APY Annualized Return Calculator for Crypto Futures",
+        inputTitle: "Parameters",
+        rateLabel: "Funding Rate per Period (%)",
+        intervalLabel: "Settlement Interval (Hours)",
+        hoursUnit: "Hours",
+        preset1h: "1h",
+        preset2h: "2h",
+        preset4h: "4h (Default)",
+        preset8h: "8h (Standard)",
+        principalLabel: "Position / Principal (USDT, Optional)",
+        resultTitle: "Annualized Results",
+        aprLabel: "Simple APR",
+        aprTag: "No Compounding",
+        apyLabel: "Compounded APY",
+        apyTag: "Compounded per Period",
+        timesPerDayLabel: "Daily Settlements",
+        timesPerDayUnit: "times/day",
+        dailyRateLabel: "Daily Rate",
+        dailyEarningsLabel: "Est. Daily Return",
+        yearlyEarningsLabel: "Est. Yearly Return (APR)",
+        infoBox: "💡 <strong>Note:</strong> Positive rate = Longs pay Shorts (Shorts earn); Negative rate = Shorts pay Longs (Longs earn).",
+        faqTitle: "FAQ & Formulas",
+        faqQ1: "What is Crypto Perpetual Funding Rate?",
+        faqA1: "Funding Rates are periodic payments exchanged between traders on exchanges (Binance, OKX, Bybit) to keep perpetual contract prices pegged to spot prices.",
+        faqQ2: "How is Simple APR calculated?",
+        faqA2: "<strong>Formula:</strong> <code>APR = Rate × (24 ÷ Interval Hours) × 365</code><br>e.g., 0.01% every 4 hours: 0.01% × 6 × 365 = 21.9% APR.",
+        faqQ3: "How is Compounded APY calculated?",
+        faqA3: "<strong>Formula:</strong> <code>APY = (1 + Rate)^(365 × 24 ÷ Interval Hours) - 1</code><br>Reinvesting funding earnings each period yields higher compound APY.",
+        faqQ4: "What are standard settlement intervals?",
+        faqA4: "Binance, OKX, and Bybit usually use an <strong>8-hour</strong> interval (3 times daily). Volatile markets or specific coins may use <strong>4-hour</strong> or <strong>1-hour</strong> intervals.",
+        footerText: "Crypto Funding Rate Calculator &copy; 2026 - Built for Arbitrage & Futures Trading"
+      }
+    };
+
+    let currentLang = 'zh';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+      const data = i18nData[lang];
+      document.title = data.docTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) {
+          if (key === 'infoBox' || key === 'faqA2' || key === 'faqA3' || key === 'faqA4') {
+            el.innerHTML = data[key];
+          } else {
+            el.textContent = data[key];
+          }
+        }
+      });
+
+      calculate();
+    }
+
     const rateInput = document.getElementById('rateInput');
     const intervalInput = document.getElementById('intervalInput');
     const principalInput = document.getElementById('principalInput');
@@ -628,10 +767,10 @@
       });
     }
 
-    function formatNumber(num, decimals = 2) {
+    function formatNumber(num, maxDecimals = 2) {
       return num.toLocaleString('en-US', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDecimals
       });
     }
 
@@ -671,7 +810,9 @@
         apyCard.className = 'result-primary is-negative';
       }
 
-      timesPerDayVal.textContent = `${formatNumber(timesPerDay, 1)} 次/天`;
+      const unitTimes = currentLang === 'zh' ? '次/天' : 'times/day';
+      timesPerDayVal.textContent = `${formatNumber(timesPerDay, 1)} ${unitTimes}`;
+      
       dailyRateVal.textContent = `${sign}${formatNumber(dailyRatePercent, 4)}%`;
 
       if (principal > 0) {
